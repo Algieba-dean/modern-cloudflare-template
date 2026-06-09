@@ -1,0 +1,41 @@
+{
+  "name": "modern-cloudflare-template",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.12.1",
+  "author": "Algieba-dean <algieba.king@gmail.com>",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "pages:dev": "wrangler pages dev ./dist --compatibility-date=2026-06-09",
+    "cf-typegen": "wrangler types",
+    "lint": "biome check .",
+    "lint:fix": "biome check . --write",
+    "format": "biome format . --write",
+    "type-check": "tsc --noEmit",
+    "test": "vitest run",
+    "ci": "pnpm lint && pnpm type-check && pnpm test && pnpm build"
+  },
+  "dependencies": {
+    "hono": "^4.8.0",
+    "lucide-react": "^0.468.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.0.0",
+    "@cloudflare/workers-types": "^4.20250607.0",
+    "@testing-library/jest-dom": "^6.6.3",
+    "@testing-library/react": "^16.3.0",
+    "@types/react": "^19.1.8",
+    "@types/react-dom": "^19.1.6",
+    "@vitejs/plugin-react": "^4.5.2",
+    "jsdom": "^26.1.0",
+    "typescript": "^5.8.3",
+    "vite": "^6.3.5",
+    "vitest": "^3.2.3",
+    "wrangler": "^4.19.1"
+  }
+}

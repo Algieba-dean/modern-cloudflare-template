@@ -1,0 +1,34 @@
+- main [ref=e3]:
+  - region "modern-cloudflare-template" [ref=e4]:
+    - generic [ref=e5]:
+      - paragraph [ref=e6]: Vite + React + Hono + Cloudflare Pages
+      - heading "modern-cloudflare-template" [level=1] [ref=e7]
+      - paragraph [ref=e8]: "A strict, fast frontend template aligned with modern Python tooling: one package manager, one formatter-linter, one type checker, one deployment target."
+      - list "Primary project commands" [ref=e9]:
+        - listitem [ref=e10]:
+          - code [ref=e11]: pnpm dev
+        - listitem [ref=e12]:
+          - code [ref=e13]: pnpm run ci
+        - listitem [ref=e14]:
+          - code [ref=e15]: pnpm pages:dev
+  - region "Template capabilities" [ref=e16]:
+    - article [ref=e17]:
+      - img [ref=e18]
+      - generic [ref=e21]:
+        - heading "Fast by default" [level=2] [ref=e22]
+        - paragraph [ref=e23]: pnpm, Vite, and Biome keep local feedback loops short.
+    - article [ref=e24]:
+      - img [ref=e25]
+      - generic [ref=e28]:
+        - heading "Strict contracts" [level=2] [ref=e29]
+        - paragraph [ref=e30]: TypeScript strict mode and Workers types catch drift early.
+    - article [ref=e31]:
+      - img [ref=e32]
+      - generic [ref=e34]:
+        - heading "Cloudflare native" [level=2] [ref=e35]
+        - paragraph [ref=e36]: Pages Functions run Hono APIs beside the static frontend.
+    - article [ref=e37]:
+      - img [ref=e38]
+      - generic [ref=e42]:
+        - heading "Template ready" [level=2] [ref=e43]
+        - paragraph [ref=e44]: A small init script renames the project and author metadata.

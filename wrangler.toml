@@ -1,0 +1,18 @@
+name = "modern-cloudflare-template"
+compatibility_date = "2026-06-09"
+pages_build_output_dir = "dist"
+
+[vars]
+APP_ENV = "production"
+
+# Example KV binding. Create it in Cloudflare, then uncomment and fill ids.
+# [[kv_namespaces]]
+# binding = "APP_KV"
+# id = "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+# preview_id = "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+
+# Example D1 binding. Create it in Cloudflare, then uncomment and fill ids.
+# [[d1_databases]]
+# binding = "DB"
+# database_name = "modern-cloudflare-template"
+# database_id = "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
