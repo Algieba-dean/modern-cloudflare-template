@@ -62,6 +62,9 @@ Cloudflare Wrangler configuration, then removes itself.
 | `pnpm format` | Format with Biome |
 | `pnpm type-check` | Run TypeScript in strict no-emit mode |
 | `pnpm test` | Run unit tests |
+| `pnpm test:coverage` | Run unit tests with coverage |
+| `pnpm docs:build` | Build the VitePress documentation site |
+| `pnpm tools:install` | Install bundled agent tooling helpers |
 | `pnpm run ci` | Run lint, type-check, tests, and build |
 
 ## Cloudflare Pages
@@ -75,3 +78,17 @@ In the Cloudflare Pages dashboard:
 Use `wrangler.toml` for local compatibility date, environment variables, and
 resource binding documentation. Uncomment and fill the KV or D1 examples when a
 project needs those resources.
+
+## Agent Tooling
+
+This template includes agent tooling under `agent-tools/` and a bundled skill
+under `skills/modern-cloudflare-template`.
+
+```bash
+pnpm tools:install
+```
+
+Use `agent-tools/mcp/codex-config.example.toml` or
+`.mcp.json` as the starting point for MCP setup. Recommended servers are
+Context7 for library docs, Playwright for browser verification, and OpenAI
+Developer Docs for OpenAI API work.

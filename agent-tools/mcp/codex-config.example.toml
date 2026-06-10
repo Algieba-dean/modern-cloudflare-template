@@ -1,0 +1,20 @@
+# Copy the relevant sections into ~/.codex/config.toml.
+# Keep secrets and account-specific values out of this repository.
+
+[mcp_servers.openaiDeveloperDocs]
+url = "https://developers.openai.com/mcp"
+
+[mcp_servers.context7]
+command = "npx"
+args = ["-y", "@upstash/context7-mcp"]
+
+[mcp_servers.playwright]
+command = "npx"
+args = ["@playwright/mcp@latest"]
+
+# Cloudflare API MCP is available through the Cloudflare Codex plugin.
+# Prefer enabling the Cloudflare plugin when your Codex surface supports
+# plugins; otherwise use Cloudflare's official MCP setup for your agent.
+#
+# [plugins."cloudflare@openai-curated"]
+# enabled = true

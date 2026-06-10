@@ -1,0 +1,45 @@
+exclude: '^(\.git|node_modules|dist|coverage|\.wrangler|pnpm-lock\.yaml)'
+
+default_stages: [pre-commit]
+fail_fast: false
+
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v5.0.0
+    hooks:
+      - id: trailing-whitespace
+      - id: end-of-file-fixer
+      - id: check-yaml
+        args: ["--allow-multiple-documents"]
+      - id: check-json
+      - id: check-added-large-files
+        args: ["--maxkb=1000"]
+      - id: check-case-conflict
+      - id: check-merge-conflict
+      - id: detect-private-key
+
+  - repo: local
+    hooks:
+      - id: biome
+        name: biome check
+        entry: pnpm lint:fix
+        language: system
+        pass_filenames: false
+
+      - id: type-check
+        name: TypeScript type check
+        entry: pnpm type-check
+        language: system
+        pass_filenames: false
+
+      - id: tests
+        name: unit tests
+        entry: pnpm test
+        language: system
+        pass_filenames: false
+
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v5.0.0
+    hooks:
+      - id: no-commit-to-branch
+        args: ["--branch", "main", "--branch", "master"]

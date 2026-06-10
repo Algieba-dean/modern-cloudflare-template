@@ -12,8 +12,24 @@ const rl = readline.createInterface({
 const templateConfig = {
   authorEmail: "algieba.king@gmail.com",
   authorName: "Algieba-dean",
+  githubUsername: "Algieba-dean",
   projectName: "modern-cloudflare-template",
 };
+
+const ignoredDirectories = new Set([
+  ".git",
+  ".wrangler",
+  "coverage",
+  "dist",
+  "node_modules",
+  ".vitepress",
+]);
+
+const ignoredFiles = new Set([
+  "init_project.js",
+  "pnpm-lock.yaml",
+  ".DS_Store",
+]);
 
 function askQuestion(query) {
   return new Promise((resolve) => rl.question(query, resolve));
@@ -38,35 +54,80 @@ async function main() {
   const newEmail =
     (await askQuestion("3. Author Email [algieba.king@gmail.com]: ")) ||
     "algieba.king@gmail.com";
+  const newGithubUser =
+    (await askQuestion("4. GitHub Username [Algieba-dean]: ")) ||
+    "Algieba-dean";
 
   rl.close();
 
   const rootDir = process.cwd();
-  const filesToUpdate = [
-    "package.json",
-    "wrangler.toml",
-    "index.html",
-    "README.md",
-    "src/App.tsx",
-    "functions/api/[[route]].ts",
-    "tests/App.test.tsx",
-  ];
+  const replacements = new Map([
+    [templateConfig.projectName, newName],
+    [templateConfig.authorName, newAuthor],
+    [templateConfig.authorEmail, newEmail],
+    [templateConfig.githubUsername, newGithubUser],
+    [
+      `github.com/${templateConfig.githubUsername}/${templateConfig.projectName}`,
+      `github.com/${newGithubUser}/${newName}`,
+    ],
+  ]);
 
-  for (const file of filesToUpdate) {
-    const filePath = path.join(rootDir, file);
+  function shouldIgnore(filePath) {
+    const relativePath = path.relative(rootDir, filePath);
+    const parts = relativePath.split(path.sep);
 
-    if (!fs.existsSync(filePath)) {
-      continue;
+    return (
+      parts.some((part) => ignoredDirectories.has(part)) ||
+      ignoredFiles.has(path.basename(filePath))
+    );
+  }
+
+  function updateFile(filePath) {
+    if (shouldIgnore(filePath)) {
+      return;
     }
 
-    let content = fs.readFileSync(filePath, "utf8");
-    content = replaceAll(content, templateConfig.projectName, newName);
-    content = replaceAll(content, templateConfig.authorName, newAuthor);
-    content = replaceAll(content, templateConfig.authorEmail, newEmail);
+    let content;
+
+    try {
+      content = fs.readFileSync(filePath, "utf8");
+    } catch {
+      return;
+    }
+
+    const originalContent = content;
+
+    for (const [from, to] of replacements) {
+      content = replaceAll(content, from, to);
+    }
+
+    if (content === originalContent) {
+      return;
+    }
 
     fs.writeFileSync(filePath, content, "utf8");
-    console.log(`Updated: ${file}`);
+    console.log(`Updated: ${path.relative(rootDir, filePath)}`);
   }
+
+  function walk(currentDirectory) {
+    if (shouldIgnore(currentDirectory)) {
+      return;
+    }
+
+    for (const entry of fs.readdirSync(currentDirectory, {
+      withFileTypes: true,
+    })) {
+      const entryPath = path.join(currentDirectory, entry.name);
+
+      if (entry.isDirectory()) {
+        walk(entryPath);
+      } else if (entry.isFile()) {
+        updateFile(entryPath);
+      }
+    }
+  }
+
+  walk(rootDir);
 
   const scriptPath = fileURLToPath(import.meta.url);
 

@@ -1,0 +1,25 @@
+codecov:
+  require_ci_to_pass: yes
+comment:
+  layout: "reach, diff, flags, files"
+  behavior: default
+  require_changes: false
+
+coverage:
+  precision: 2
+  round: down
+  range: "60...85"
+
+  status:
+    project:
+      default:
+        target: auto
+        threshold: 2%
+    patch:
+      default:
+        target: 100%
+
+ignore:
+  - "tests/**/*"
+  - "dist/**/*"
+  - "coverage/**/*"

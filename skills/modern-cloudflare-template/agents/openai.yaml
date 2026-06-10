@@ -1,0 +1,5 @@
+interface:
+  display_name: "Modern Cloudflare Template"
+  short_description: "Workflows for this frontend template"
+  brand_color: "#047857"
+  default_prompt: "Use $modern-cloudflare-template to update this Cloudflare frontend template while following its workflow and quality gates."

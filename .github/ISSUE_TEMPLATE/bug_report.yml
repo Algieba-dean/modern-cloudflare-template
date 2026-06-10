@@ -1,8 +1,13 @@
 name: Bug Report
 description: Report a reproducible problem in this template.
-title: "bug: "
-labels: ["bug"]
+title: "[Bug]: "
+labels: ["kind/fix"]
 body:
+  - type: markdown
+    attributes:
+      value: |
+        Please verify that your issue is not already reported in the issue list.
+
   - type: textarea
     id: summary
     attributes:
@@ -23,3 +28,37 @@ body:
       label: Expected Behavior
     validations:
       required: true
+  - type: input
+    id: version
+    attributes:
+      label: Project Version
+      description: Which version are you using?
+      placeholder: v0.1.0 or commit hash
+    validations:
+      required: true
+  - type: dropdown
+    id: runtime
+    attributes:
+      label: Runtime
+      options:
+        - Browser
+        - Cloudflare Pages Functions
+        - Local Vite dev server
+        - Local Wrangler runtime
+        - CI
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant Log Output
+      render: shell
+  - type: checkboxes
+    id: terms
+    attributes:
+      label: Code of Conduct & Duplicates
+      options:
+        - label: I agree to follow this project's Code of Conduct.
+          required: true
+        - label: I have searched existing issues and this is not a duplicate.
+          required: true

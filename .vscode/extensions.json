@@ -1,0 +1,10 @@
+{
+  "recommendations": [
+    "biomejs.biome",
+    "bradlc.vscode-tailwindcss",
+    "dbaeumer.vscode-eslint",
+    "vitest.explorer",
+    "github.vscode-github-actions"
+  ],
+  "unwantedRecommendations": ["esbenp.prettier-vscode"]
+}

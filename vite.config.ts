@@ -8,6 +8,8 @@ export default defineConfig({
     globals: true,
     setupFiles: "./vitest.setup.ts",
     coverage: {
+      exclude: ["src/main.tsx"],
+      include: ["src/**/*.{ts,tsx}"],
       reporter: ["text", "lcov"],
     },
   },

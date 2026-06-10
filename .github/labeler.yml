@@ -1,0 +1,31 @@
+kind/docs:
+  - changed-files:
+      - any-glob-to-any-file: ["**/*.md", "docs/**"]
+
+area/api:
+  - changed-files:
+      - any-glob-to-any-file: "functions/**"
+
+area/ci:
+  - changed-files:
+      - any-glob-to-any-file:
+          - ".github/**"
+          - ".pre-commit-config.yaml"
+          - "biome.json"
+          - "package.json"
+          - "pnpm-lock.yaml"
+          - "tsconfig.json"
+          - "vite.config.ts"
+          - "wrangler.toml"
+
+area/docs:
+  - changed-files:
+      - any-glob-to-any-file: "docs/**"
+
+area/frontend:
+  - changed-files:
+      - any-glob-to-any-file: "src/**"
+
+area/tests:
+  - changed-files:
+      - any-glob-to-any-file: "tests/**"
