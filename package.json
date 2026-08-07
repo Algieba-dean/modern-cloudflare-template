@@ -24,25 +24,25 @@
     "ci": "pnpm lint && pnpm type-check && pnpm test && pnpm build"
   },
   "dependencies": {
-    "hono": "^4.8.0",
-    "lucide-react": "^0.468.0",
-    "react": "^19.1.0",
-    "react-dom": "^19.1.0"
+    "hono": "^4.13.0",
+    "lucide-react": "^1.28.0",
+    "react": "^19.2.8",
+    "react-dom": "^19.2.8"
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.0.0",
-    "@cloudflare/workers-types": "^4.20250607.0",
-    "@testing-library/jest-dom": "^6.6.3",
+    "@biomejs/biome": "^2.5.7",
+    "@cloudflare/workers-types": "^5.20260804.1",
+    "@testing-library/jest-dom": "^7.0.0",
     "@testing-library/react": "^16.3.0",
-    "@types/react": "^19.1.8",
-    "@types/react-dom": "^19.1.6",
-    "@vitejs/plugin-react": "^4.5.2",
-    "@vitest/coverage-v8": "^3.2.3",
-    "jsdom": "^26.1.0",
-    "typescript": "^5.8.3",
-    "vite": "^6.3.5",
+    "@types/react": "^19.2.18",
+    "@types/react-dom": "^19.2.4",
+    "@vitejs/plugin-react": "^6.0.5",
+    "@vitest/coverage-v8": "^4.1.10",
+    "jsdom": "^30.0.1",
+    "typescript": "^7.0.2",
+    "vite": "^8.2.0",
     "vitepress": "^1.6.3",
-    "vitest": "^3.2.3",
-    "wrangler": "^4.19.1"
+    "vitest": "^4.1.10",
+    "wrangler": "^4.118.0"
   }
 }
